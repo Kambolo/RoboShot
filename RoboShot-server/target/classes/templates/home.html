@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RobotShot</title>
+    <link rel="stylesheet" th:href="@{/css/home.css}">
+</head>
+<body>
+    <script>
+       let socket = new WebSocket("wss://roboshot.up.railway.app/ws/front");
+
+       socket.onmessage = (event) =>{
+           let data = JSON.parse(event.data);
+           console.log(data);
+
+           if(!data.active){
+               document.getElementById('btn').disabled = false;
+               document.getElementById('status-btn').innerText = "Pour";
+               document.getElementById('pouring').innerText = ""
+           }
+           else{
+               document.getElementById('btn').disabled = true;
+               document.getElementById('status-btn').innerText = "Pouring";
+               document.getElementById('pouring').innerText = "RoboShot is pouring shot...";
+           }
+
+           if(!data.espConnected){
+                document.getElementById('esp-status').innerText = 'Not connected';
+                document.getElementById('esp-status').className = 'not-connected';
+           }
+           else{
+               document.getElementById('esp-status').innerText = 'connected';
+               document.getElementById('esp-status').className = 'connected';
+           }
+       }
+    </script>
+    <div class="container">
+        <div>
+            <h1>Pour your shot</h1>
+
+            <form th:action="@{/submit}" th:object="${status}" method="post">
+                <div class="ml-input">
+                    <input class="amount" type="number" inputmode="numeric" patern="[0-9]*" id="amount" th:field="${status.amount}" min=1 max=100>
+                    <label for="amount">ml</label>
+                </div>
+                <button id="btn" type="submit">
+                    <span id="status-btn">Pour</span>
+                </button>
+            </form>
+
+            <div>
+                <p>Shot machine status: </p>
+                <span id="esp-status" class="not-connected">
+                Not Connected
+                 </span>
+                <div id="pouring"></div>
+            </div>
+            <div th:if="${error != null}" class="not-connected" th:text="${error}">
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
