@@ -1,14 +1,12 @@
 #include <ArduinoWebsockets.h>
 #include <WiFi.h>
 #include <ArduinoJson.h>
+#include "secrets.h"
 
 #define INPUT2 23
 #define INPUT1 21
 #define ENABLE 19
 
-
-const char* ssid = "NETAMO.PL_842E"; //Enter SSID
-const char* password = "81678495"; //Enter Password
 const char* websockets_server_host = "192.168.0.103"; //Enter server adress
 const uint16_t websockets_server_port = 8080; // Enter server port
 
